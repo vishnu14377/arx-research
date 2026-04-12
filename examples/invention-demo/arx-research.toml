@@ -1,0 +1,41 @@
+[project]
+name = "attention-innovations"
+corpus_dir = "./corpus"
+
+[research]
+mode = "invent"
+max_cycles = 10
+min_composite_score = 0.70
+
+[agents]
+roles = ["explorer", "critic", "synthesizer", "contrarian", "scoper"]
+
+[judge]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+rubric_weights = { novelty = 0.25, feasibility = 0.20, verification = 0.25, significance = 0.20, publishability = 0.10 }
+
+[invention]
+inventor_temperature = 1.0
+feasibility_temperature = 0.1
+verifier_temperature = 0.1
+prior_art_check = true
+require_computational_verification = true
+verification_timeout_seconds = 60
+
+[ip_protection]
+enabled = true
+encryption_at_rest = true
+timestamp_hashes = true
+
+[graph]
+engine = "minimal"
+
+[llm]
+provider = "anthropic"
+model = "claude-opus-4-5"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[output]
+report_dir = "./research"
+formats = ["md", "json"]

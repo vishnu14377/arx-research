@@ -1,0 +1,48 @@
+[project]
+name = "test-project"
+corpus_dir = "./corpus"
+corpus_files = []
+
+[research]
+mode = "analyze"
+max_cycles = 10
+focus = ""
+min_composite_score = 0.70
+park_score_range = [0.40, 0.69]
+synthesizer_interval = 5
+scoper_interval = 10
+max_finding_length_words = 200
+require_provenance = true
+
+[agents]
+roles = ["explorer", "critic", "synthesizer", "contrarian", "scoper"]
+schedule = "research_default"
+explorer_temperature = 0.9
+critic_temperature = 0.3
+synthesizer_temperature = 0.5
+contrarian_temperature = 0.7
+scoper_temperature = 0.4
+
+[judge]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+rubric_weights = { novelty = 0.30, evidence = 0.25, significance = 0.25, clarity = 0.10, surprise = 0.10 }
+hallucination_auto_discard = true
+provenance_required = true
+
+[graph]
+engine = "graphify"
+mode = "deep"
+directed = true
+recompute_communities_each_cycle = true
+
+[llm]
+provider = "anthropic"
+model = "claude-opus-4-5"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[output]
+report_dir = "./research"
+formats = ["md", "json"]
+include_provenance = true
+include_dead_ends = true

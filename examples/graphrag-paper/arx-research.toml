@@ -1,0 +1,32 @@
+[project]
+name = "graphrag-deep-analysis"
+corpus_dir = "./corpus"
+
+[research]
+mode = "analyze"
+max_cycles = 20
+min_composite_score = 0.70
+synthesizer_interval = 5
+scoper_interval = 10
+
+[agents]
+roles = ["explorer", "critic", "synthesizer", "contrarian", "scoper"]
+schedule = "research_default"
+
+[judge]
+provider = "anthropic"
+model = "claude-sonnet-4-20250514"
+rubric_weights = { novelty = 0.30, evidence = 0.25, significance = 0.25, clarity = 0.10, surprise = 0.10 }
+
+[graph]
+engine = "minimal"
+mode = "deep"
+
+[llm]
+provider = "anthropic"
+model = "claude-opus-4-5"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[output]
+report_dir = "./research"
+formats = ["md", "json"]
