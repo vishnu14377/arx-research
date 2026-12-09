@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package with dev extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Byte-compile sources
+        run: python -m compileall -q arx_research
+
+      # All LLM calls in the test suite go through an in-test mock backend,
+      # so no API keys or network access to model providers are needed.
+      - name: Run test suite
+        run: python -m pytest -q
+
+      # Offline CLI smoke test: exercises packaging (prompts and schema.sql as
+      # package data), config loading, SQLite init and report generation.
+      # `arx-research run` is not exercised because it calls a live LLM API.
+      - name: CLI smoke test on bundled example
+        run: |
+          cp -R examples/graphrag-paper "$RUNNER_TEMP/smoke"
+          cd "$RUNNER_TEMP/smoke"
+          arx-research --version
+          arx-research init
+          arx-research status
+          arx-research report
+          arx-research report --format html
+          arx-research export --format json
+          test -f research/findings.db
+          test -f research/RESEARCH_REPORT.md
+          test -f research/report.html
+          test -f research/findings.json

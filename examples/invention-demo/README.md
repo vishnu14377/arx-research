@@ -22,5 +22,9 @@ computational verification, and judge evaluation.
 
 Output:
 - `research/findings.db` — All findings with verification results
+- `research/graph.json` — Knowledge graph
 - `research/PAPER_SCAFFOLD.md` — Draft paper structure
-- `research/invention_hashes.log` — SHA-256 hashes for IP dating
+
+Note: the `[ip_protection]` settings in this config are parsed and validated,
+but the encryption and SHA-256 hash-log components in `arx_research/ip/` are
+not yet called by `arx-research run`, so no `invention_hashes.log` is written.

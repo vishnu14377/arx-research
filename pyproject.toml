@@ -28,13 +28,18 @@ video = ["faster-whisper", "yt-dlp"]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "numpy",  # used by tests/test_sandbox.py::test_numpy_available
 ]
 
 [project.scripts]
 arx-research = "arx_research.cli:cli"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["arx_research*"]
+
+[tool.setuptools.package-data]
+arx_research = ["prompts/*.md", "db/schema.sql"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
